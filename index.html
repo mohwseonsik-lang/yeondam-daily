@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연담 DAILY · 신문 보관함</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#092954">
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9ef;color:#092954;font:17px/1.5 "Gowun Dodum",NanumSquareRound,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:650px;margin:auto;padding:0 16px 36px}
+h1{margin:0;line-height:0;background:#092954}
+img{width:100%;height:clamp(195px,54vw,315px);object-fit:cover;object-position:50% top;border-radius:0 0 26px 26px}
+section{background:white;border:1px solid #e7dfd2;border-top:4px solid #ffa716;border-radius:18px;box-shadow:0 5px 16px #623b0f0b;margin-top:16px}
+a{display:block;text-decoration:none;color:inherit;padding:16px 18px}
+a:hover,a:focus-visible{background:#fff2d5;border-radius:15px}
+.date{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:bold;color:#415674}
+b{background:#ffe8ac;color:#633d00;padding:3px 10px;border-radius:15px;font-size:14px}
+ol{list-style:none;padding:0;margin:6px 0 11px;counter-reset:item}
+li{position:relative;padding:10px 0 10px 32px;font-weight:700;font-size:clamp(17px,4.6vw,21px);letter-spacing:-.03em}
+li+li,aside a{border-top:1px solid #e7dfd2}
+li:before{counter-increment:item;content:counter(item,decimal-leading-zero);position:absolute;left:0;top:13px;color:#166590;font:bold 15px/1.5 sans-serif}
+strong{display:block;text-align:center;border-radius:12px;background:#092954;color:white;padding:11px}
+h2{font-size:21px;margin:26px 4px 10px}
+aside a{padding:15px 5px}
+.lead{margin-top:6px;font-weight:bold}
+</style></head><body><main>
+<h1><img src="./cover.jpg" alt="연담 DAILY"></h1>
+<section aria-label="최신호"><a href="./issues/2026-12-17.html"><div class="date">2026년 12월 17일 (목)<b>제006호</b></div><ol><li>이재명 대통령, 페루 방문… 무역에서 과학기술까지 협력 넓혀</li><li>잉글랜드 16·17세, 2028년부터 버스 무료… 장거리 기차표엔 상한</li><li>작은 소행성이 큰 소행성에 드리운 그림자</li></ol><strong>최신호 읽기 →</strong></a></section>
+<h2>지난 호 보관함</h2><aside><a href="./issues/2026-12-16.html"><div class="date">2026년 12월 16일 (수)<b>제005호</b></div><div class="lead">한·영 정상 첫 회담, 새 무역 약속 서둘러 시행하기로</div></a><a href="./issues/2026-12-15.html"><div class="date">2026년 12월 15일 (화)<b>제004호</b></div><div class="lead">서울시, 외국인 어린이 가정에 32개 언어로 초등학교 입학 안내</div></a><a href="./issues/2026-12-14.html"><div class="date">2026년 12월 14일 (월)<b>제003호</b></div><div class="lead">궁궐과 왕릉, 한 해 방문 2천만 회 눈앞</div></a></aside>
+</main></body></html>

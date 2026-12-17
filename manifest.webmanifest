@@ -1,0 +1,4 @@
+{"name":"연담 DAILY","short_name":"연담 DAILY","lang":"ko","display":"standalone",
+ "start_url":"./","scope":"./","background_color":"#fff9ef","theme_color":"#092954",
+ "icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png"},
+          {"src":"./icon-512.png","sizes":"512x512","type":"image/png"}]}
