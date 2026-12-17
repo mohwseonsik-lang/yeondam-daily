@@ -1,6 +1,6 @@
 const scope = self.registration.scope
 const prefix = 'yeondam:' + scope + ':shell:'
-const shell = prefix + '6fc23d2388a1e56e'
+const shell = prefix + '2d319e1a1f157e8f'
 const pages = 'yeondam:' + scope + ':issues'
 const assets = ['index.html','manifest.webmanifest','cover.jpg','icon-192.png','icon-512.png']
 self.addEventListener('install', event => event.waitUntil((async () => {

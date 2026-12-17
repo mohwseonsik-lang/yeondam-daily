@@ -25,8 +25,48 @@ strong{display:block;text-align:center;border-radius:12px;background:#092954;col
 h2{font-size:21px;margin:26px 4px 10px}
 aside a{padding:15px 5px}
 .lead{margin-top:6px;font-weight:bold}
+#install{width:100%;min-height:56px;margin-top:16px;padding:12px;border:0;border-radius:18px;background:#ffa716;color:#092954;font:inherit;font-size:20px;font-weight:bold;cursor:pointer}
 </style></head><body><main>
 <h1><img src="./cover.jpg" alt="연담 DAILY"></h1>
+<button id="install" type="button" hidden>📲 바탕화면에 설치</button>
 <section aria-label="최신호"><a href="./issues/2026-12-17.html"><div class="date">2026년 12월 17일 (목)<b>제006호</b></div><ol><li>이재명 대통령, 페루 방문… 무역에서 과학기술까지 협력 넓혀</li><li>잉글랜드 16·17세, 2028년부터 버스 무료… 장거리 기차표엔 상한</li><li>작은 소행성이 큰 소행성에 드리운 그림자</li></ol><strong>최신호 읽기 →</strong></a></section>
 <h2>지난 호 보관함</h2><aside><a href="./issues/2026-12-16.html"><div class="date">2026년 12월 16일 (수)<b>제005호</b></div><div class="lead">한·영 정상 첫 회담, 새 무역 약속 서둘러 시행하기로</div></a><a href="./issues/2026-12-15.html"><div class="date">2026년 12월 15일 (화)<b>제004호</b></div><div class="lead">서울시, 외국인 어린이 가정에 32개 언어로 초등학교 입학 안내</div></a><a href="./issues/2026-12-14.html"><div class="date">2026년 12월 14일 (월)<b>제003호</b></div><div class="lead">궁궐과 왕릉, 한 해 방문 2천만 회 눈앞</div></a></aside>
-</main></body></html>
+</main>
+<script>
+const installButton = document.getElementById('install')
+const standalone = matchMedia('(display-mode: standalone)')
+let installPrompt
+let installed = false
+
+function hideInstall() {
+  installPrompt = null
+  installButton.hidden = true
+}
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault()
+  if (installed || standalone.matches) return
+  installPrompt = event
+  installButton.hidden = false
+})
+installButton.addEventListener('click', async () => {
+  if (!installPrompt) return
+  installButton.disabled = true
+  try {
+    await installPrompt.prompt()
+  } catch (error) {
+    console.warn('설치 창을 열 수 없습니다.', error)
+  } finally {
+    hideInstall()
+    installButton.disabled = false
+  }
+})
+window.addEventListener('appinstalled', () => {
+  installed = true
+  hideInstall()
+})
+standalone.addEventListener('change', () => {
+  if (standalone.matches) hideInstall()
+})
+</script>
+</body></html>
