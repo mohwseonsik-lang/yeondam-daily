@@ -1,6 +1,6 @@
 const scope = self.registration.scope
 const prefix = 'yeondam:' + scope + ':shell:'
-const shell = prefix + '2d319e1a1f157e8f'
+const shell = prefix + 'db51a42b56b83499'
 const pages = 'yeondam:' + scope + ':issues'
 const assets = ['index.html','manifest.webmanifest','cover.jpg','icon-192.png','icon-512.png']
 self.addEventListener('install', event => event.waitUntil((async () => {
@@ -14,9 +14,13 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
   }
   await self.clients.claim()
   for (const client of await self.clients.matchAll()) {
-    if (isIssue(client.url)) await load(client.url, pages)
+    const url = cacheUrl(client.url)
+    if (isIssue(url)) await load(url, pages)
   }
 })()))
+function cacheUrl(url) {
+  return url.split(/[?#]/, 1)[0]
+}
 function isIssue(url) {
   return url.startsWith(scope) && /^issues\/\d{4}-\d\d-\d\d\.html$/.test(url.slice(scope.length))
 }
@@ -32,7 +36,7 @@ async function load(url, name) {
   }
 }
 self.addEventListener('fetch', event => {
-  const url = event.request.url.split('?')[0]
+  const url = cacheUrl(event.request.url)
   if (event.request.method !== 'GET' || !url.startsWith(scope)) return
   const path = url.slice(scope.length)
   if (!path || path === 'index.html') event.respondWith(load(scope + 'index.html', shell))

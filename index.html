@@ -5,6 +5,50 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="theme-color" content="#092954">
+<script>(() => {
+  const ua = navigator.userAgent
+  if (!/KAKAOTALK/i.test(ua)) return
+
+  const current = new URL(location.href)
+  const marker = 'kakao=fallback'
+  // Keep the original query encoding and any other kakao values intact.
+  const params = current.search.slice(1).split('&')
+  const fallback = params.includes(marker)
+  if (fallback) current.search = params.filter(param => param !== marker).join('&')
+
+  function openExternal() {
+    const url = current.href
+    const retry = new URL(url)
+    retry.search += (retry.search ? '&' : '?') + marker
+    location.href = /Android/i.test(ua)
+      ? url.replace(/^https:\/\//, 'intent://') +
+        '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(retry.href) + ';end'
+      : 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url)
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const banner = document.createElement('div')
+    banner.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:12px;background:#092954;color:white;font:600 15px/1.5 sans-serif;text-align:center;word-break:keep-all'
+    banner.textContent = '크롬에서 열어 주세요 — 오른쪽 아래 ⋮ 메뉴 → 다른 브라우저로 열기'
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.style.cssText = 'background:#ffa716;color:#092954;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font:inherit;cursor:pointer'
+    button.textContent = '크롬으로 열기'
+    button.addEventListener('click', openExternal)
+    banner.append(button)
+    document.body.prepend(banner)
+    if (fallback) return
+    try {
+      const key = 'yeondam:kakao:' + current.pathname
+      if (sessionStorage.getItem(key)) return
+      sessionStorage.setItem(key, '1')
+    } catch {
+      // The fallback URL still stops redirects when storage is blocked.
+    }
+    openExternal()
+  })
+})()
+</script>
 <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js')</script>
 <style>
 *{box-sizing:border-box}
