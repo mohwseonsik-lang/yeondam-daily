@@ -1,6 +1,6 @@
 const scope = self.registration.scope
 const prefix = 'yeondam:' + scope + ':shell:'
-const shell = prefix + 'db51a42b56b83499'
+const shell = prefix + '0b3df81a8ef27129'
 const pages = 'yeondam:' + scope + ':issues'
 const assets = ['index.html','manifest.webmanifest','cover.jpg','icon-192.png','icon-512.png']
 self.addEventListener('install', event => event.waitUntil((async () => {
@@ -22,7 +22,7 @@ function cacheUrl(url) {
   return url.split(/[?#]/, 1)[0]
 }
 function isIssue(url) {
-  return url.startsWith(scope) && /^issues\/\d{4}-\d\d-\d\d\.html$/.test(url.slice(scope.length))
+  return url.startsWith(scope) && /^issues\/\d{4}-\d\d-\d\d(-am)?\.html$/.test(url.slice(scope.length))
 }
 async function load(url, name) {
   const cache = await caches.open(name)
